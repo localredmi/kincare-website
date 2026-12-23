@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Childminders — KinCare Connect</title>
+<meta name="description" content="Join the KinCare Connect childminder waitlist in Birmingham and help shape a platform for connecting with local families.">
+<link rel="canonical" href="https://kincareconnect.co.uk/childminders.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -112,8 +114,7 @@
   .foot-copy{ font-size:0.78rem; color:var(--text-muted); }
 </style>
   <!-- Vercel Web Analytics (cookieless) -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="site-consent.js"></script>
 </head>
 <body>
 
@@ -231,16 +232,16 @@
     </div>
     <div class="faq">
       <div class="faq-item open">
-        <button class="faq-q">Do I need to already be Ofsted-registered? <span class="plus">+</span></button>
-        <div class="faq-a"><p>You'll need to meet the standard requirements for childminding in the UK. We'll guide you through what's needed as part of onboarding.</p></div>
+          <button type="button" class="faq-q" aria-expanded="true" aria-controls="faq-answer-1">Do I need to already be Ofsted-registered? <span class="plus">+</span></button>
+          <div class="faq-a" id="faq-answer-1"><p>You'll need to meet the standard requirements for childminding in the UK. We'll guide you through what's needed as part of onboarding.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Is there a fee to join? <span class="plus">+</span></button>
-        <div class="faq-a"><p>Joining the waitlist and building your profile is free. Any future service fees will be shared clearly before launch.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-answer-2">Is there a fee to join? <span class="plus">+</span></button>
+          <div class="faq-a" id="faq-answer-2"><p>Joining the waitlist and building your profile is free. Any future service fees will be shared clearly before launch.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">How am I matched with families? <span class="plus">+</span></button>
-        <div class="faq-a"><p>Families filter by language, heritage, and care style — your profile appears directly to families whose filters match what you offer.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-answer-3">How am I matched with families? <span class="plus">+</span></button>
+          <div class="faq-a" id="faq-answer-3"><p>Families filter by language, heritage, and care style — your profile appears directly to families whose filters match what you offer.</p></div>
       </div>
     </div>
   </div>
@@ -258,6 +259,7 @@
   <div class="wrap foot-row">
     <a href="index.html" class="logo" style="font-size:1.05rem;">KinCare Connect</a>
     <div class="foot-links">
+      <a href="kincare-privacy-terms.html#p7" data-cookie-settings>Cookie settings</a>
       <a href="kincare-faq.html">FAQ</a>
       <a href="kincare-trust-safety.html">Trust &amp; Safety</a>
       <a href="kincare-blog.html">Blog</a>
@@ -271,7 +273,8 @@
 <script>
   document.querySelectorAll('.faq-q').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      btn.parentElement.classList.toggle('open');
+      const expanded = btn.parentElement.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(expanded));
     });
   });
   (function(){
@@ -288,7 +291,7 @@
 </script>
 
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
-  <p>We use essential cookies to make this site work, and would like your consent for optional analytics cookies. <a href="kincare-privacy-terms.html#p7">Learn more</a></p>
+  <p>We use essential storage to remember your preferences. Optional analytics help us understand how the site is used; choose whether to allow them. <a href="kincare-privacy-terms.html#p7">Learn more</a></p>
   <div class="cookie-actions">
     <button id="cookie-decline" class="cookie-btn-ghost">Essential only</button>
     <button id="cookie-accept" class="cookie-btn-primary">Accept all</button>
@@ -304,29 +307,7 @@
 .cookie-btn-ghost{ background:transparent; border:1px solid rgba(251,243,231,0.3); color:#FBF3E7; }
 .cookie-btn-primary{ background:#C57F2E; color:#16223E; }
 </style>
-<script>
-(function(){
-  var choice = localStorage.getItem('kincare-cookie-consent');
-  var banner = document.getElementById('cookie-banner');
-  function showBanner(){
-    banner.classList.add('show');
-    document.body.style.paddingBottom = (banner.offsetHeight + 24) + 'px';
-  }
-  function hideBanner(){
-    banner.classList.remove('show');
-    document.body.style.paddingBottom = '';
-  }
-  if(!choice){ showBanner(); }
-  document.getElementById('cookie-accept').addEventListener('click', function(){
-    localStorage.setItem('kincare-cookie-consent','all');
-    hideBanner();
-  });
-  document.getElementById('cookie-decline').addEventListener('click', function(){
-    localStorage.setItem('kincare-cookie-consent','essential');
-    hideBanner();
-  });
-})();
-</script>
+
 
 </body>
 </html>
